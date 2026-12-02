@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Catalog — Editorial Textile Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">D</div>
+        <div>
+          <div class="brand-title">Digital Catalog</div>
+          <div class="brand-sub" id="catalogCount">6 Editions • Bayer Risograph</div>
+        </div>
+      </a>
+
+      <div class="topbar-controls">
+        <input
+          id="searchInput"
+          type="search"
+          class="search-input"
+          placeholder="Search weave, SKU, origin..."
+          aria-label="Search catalog"
+        />
+        <button id="ditherToggleBtn" type="button" class="btn-pill is-active" aria-pressed="true">
+          Bayer Dither: ON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div>
+        <p class="hero-kicker">EDITION 01 — TEXTILE &amp; DRAPE ARCHIVE</p>
+        <h1 class="hero-title">Printed plates of woven form.</h1>
+        <p class="hero-copy">
+          A focused, distraction-free digital catalog. Browse hand-loomed weaves rendered through live 4x4 ordered Bayer dithering, or inspect full-color studio plates on hover and detail view.
+        </p>
+      </div>
+
+      <figure class="riso-frame hero-plate" style="margin: 0;">
+        <div class="dither-stage hover-reveal" id="heroDitherStage">
+          <span class="plate-badge">BAYER 4x4 • PLATE 01</span>
+          <canvas id="heroCanvas" aria-hidden="true"></canvas>
+          <img
+            id="heroImg"
+            class="original-img"
+            src="./assets/images/fabric-macro-silk.webp"
+            alt="Macro silk weave textile specimen"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="hero-plate-caption">
+          <span>FIG 01. KANCHIPURAM ZARI</span>
+          <span>HOVER FOR COLOR</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="halftone-rule" aria-hidden="true"></div>
+
+    <section aria-label="Catalog filters and listing">
+      <div class="toolbar">
+        <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Categories"></div>
+        <select id="sortSelect" class="sort-select" aria-label="Sort items">
+          <option value="default">Sort: Curated Order</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="title">Name: A to Z</option>
+        </select>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid"></div>
+    </section>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="riso-frame modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <span id="modalSku" style="font-family:var(--font-mono); font-size:12px; color:var(--accent-ink);">SKU</span>
+        <div style="display:flex; gap:8px;">
+          <button id="modalDitherBtn" type="button" class="btn-pill">Toggle Color / Dither</button>
+          <button id="modalCloseBtn" type="button" class="btn-pill">Close [Esc]</button>
+        </div>
+      </div>
+
+      <div class="modal-grid">
+        <div class="dither-stage" id="modalStage" style="aspect-ratio:4/3;">
+          <canvas id="modalCanvas" aria-hidden="true"></canvas>
+          <img id="modalImg" class="original-img" src="" alt="" />
+        </div>
+
+        <div>
+          <h2 id="modalTitle" style="font-family:var(--font-display); font-size:36px; line-height:1.05; margin:0 0 8px; font-weight:400;"></h2>
+          <p id="modalDesc" style="color:var(--ink-muted); font-size:14px; margin:0 0 16px;"></p>
+
+          <ul class="spec-list" id="modalSpecs"></ul>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px;">
+            <strong id="modalPrice" style="font-family:var(--font-mono); font-size:18px;"></strong>
+            <button id="copyLinkBtn" type="button" class="btn-pill is-active">Copy Item Reference</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./catalog-data.js"></script>
+  <script src="./dither.js"></script>
+  <script>
+    (function () {
+      const items = window.CATALOG_ITEMS || [];
+      let activeCategory = 'All';
+      let searchQuery = '';
+      let sortBy = 'default';
+      let ditherEnabled = true;
+      let modalItem = null;
+      let modalShowColor = false;
+
+      const grid = document.getElementById('catalogGrid');
+      const tabsEl = document.getElementById('categoryTabs');
+      const searchInput = document.getElementById('searchInput');
+      const sortSelect = document.getElementById('sortSelect');
+      const ditherToggleBtn = document.getElementById('ditherToggleBtn');
+      const catalogCount = document.getElementById('catalogCount');
+
+      const heroImg = document.getElementById('heroImg');
+      const heroCanvas = document.getElementById('heroCanvas');
+      const heroStage = document.getElementById('heroDitherStage');
+
+      function renderHero() {
+        if (heroImg.complete && heroImg.naturalWidth > 0) {
+          window.renderDitheredPlate(heroImg, heroCanvas, true);
+        } else {
+          heroImg.addEventListener('load', () => window.renderDitheredPlate(heroImg, heroCanvas, true), { once: true });
+        }
+      }
+
+      const categories = ['All', ...new Set(items.map((i) => i.category))];
+      function renderTabs() {
+        tabsEl.innerHTML = '';
+        categories.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-pill' + (cat === activeCategory ? ' is-active' : '');
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            renderTabs();
+            renderGrid();
+          });
+          tabsEl.appendChild(btn);
+        });
+      }
+
+      function getFilteredItems() {
+        const q = searchQuery.trim().toLowerCase();
+        let list = items.filter((item) => {
+          const catMatch = activeCategory === 'All' || item.category === activeCategory;
+          const qMatch = !q || [item.title, item.sku, item.material, item.origin, item.category]
+            .some((field) => field.toLowerCase().includes(q));
+          return catMatch && qMatch;
+        });
+
+        if (sortBy === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
+        else if (sortBy === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
+        else if (sortBy === 'title') list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+
+        return list;
+      }
+
+      function formatPrice(n) {
+        return '₹' + Number(n).toLocaleString('en-IN');
+      }
+
+      function renderGrid() {
+        const list = getFilteredItems();
+        catalogCount.textContent = `${list.length} Edition${list.length === 1 ? '' : 's'} • Bayer Risograph`;
+
+        if (list.length === 0) {
+          grid.innerHTML = '<div class="riso-frame empty-state" style="grid-column:1/-1;">No catalog items match your filter.</div>';
+          return;
+        }
+
+        grid.innerHTML = '';
+        list.forEach((item, idx) => {
+          const card = document.createElement('article');
+          card.className = 'riso-frame product-card';
+          card.tabIndex = 0;
+
+          const stage = document.createElement('div');
+          stage.className = 'dither-stage ' + (ditherEnabled ? 'hover-reveal' : 'show-color');
+
+          const badge = document.createElement('span');
+          badge.className = 'plate-badge';
+          badge.textContent = `${item.sku} • ${item.status.toUpperCase()}`;
+
+          const canvas = document.createElement('canvas');
+          canvas.setAttribute('aria-hidden', 'true');
+
+          const img = document.createElement('img');
+          img.className = 'original-img';
+          img.src = item.image;
+          img.alt = item.title;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+
+          img.addEventListener('load', () => {
+            window.renderDitheredPlate(img, canvas, idx % 2 === 1);
+          });
+          if (img.complete && img.naturalWidth > 0) {
+            window.renderDitheredPlate(img, canvas, idx % 2 === 1);
+          }
+
+          stage.append(badge, canvas, img);
+
+          const meta = document.createElement('div');
+          meta.className = 'card-meta';
+          meta.innerHTML = `<span>${item.category}</span><span>${item.origin}</span>`;
+
+          const title = document.createElement('h2');
+          title.className = 'card-title';
+          title.textContent = item.title;
+
+          const footer = document.createElement('div');
+          footer.className = 'card-footer';
+          footer.innerHTML = `<span class="price-tag">${formatPrice(item.price)}</span><span class="inspect-link">Inspect Plate →</span>`;
+
+          card.append(stage, meta, title, footer);
+          card.addEventListener('click', () => openModal(item));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openModal(item);
+            }
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      const modal = document.getElementById('detailModal');
+      const modalImg = document.getElementById('modalImg');
+      const modalCanvas = document.getElementById('modalCanvas');
+      const modalStage = document.getElementById('modalStage');
+
+      function openModal(item) {
+        modalItem = item;
+        modalShowColor = !ditherEnabled;
+        document.getElementById('modalSku').textContent = `${item.sku} • ${item.category.toUpperCase()}`;
+        document.getElementById('modalTitle').textContent = item.title;
+        document.getElementById('modalDesc').textContent = item.description;
+        document.getElementById('modalPrice').textContent = formatPrice(item.price);
+        document.getElementById('modalSpecs').innerHTML = `
+          <li><span>Material</span><span>${item.material}</span></li>
+          <li><span>Origin</span><span>${item.origin}</span></li>
+          <li><span>Dimensions</span><span>${item.dimensions}</span></li>
+          <li><span>Availability</span><span>${item.status}</span></li>
+        `;
+
+        modalStage.classList.toggle('show-color', modalShowColor);
+        modalImg.src = item.image;
+        modalImg.alt = item.title;
+        modalImg.onload = () => window.renderDitheredPlate(modalImg, modalCanvas, true);
+        if (modalImg.complete && modalImg.naturalWidth > 0) {
+          window.renderDitheredPlate(modalImg, modalCanvas, true);
+        }
+
+        modal.classList.add('is-open');
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modalItem = null;
+      }
+
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+
+      document.getElementById('modalDitherBtn').addEventListener('click', () => {
+        modalShowColor = !modalShowColor;
+        modalStage.classList.toggle('show-color', modalShowColor);
+      });
+
+      document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+        if (!modalItem) return;
+        const text = `${modalItem.title} (${modalItem.sku}) — ${formatPrice(modalItem.price)}`;
+        try { await navigator.clipboard.writeText(text); } catch {}
+        document.getElementById('copyLinkBtn').textContent = 'Copied!';
+        setTimeout(() => {
+          document.getElementById('copyLinkBtn').textContent = 'Copy Item Reference';
+        }, 1200);
+      });
+
+      ditherToggleBtn.addEventListener('click', () => {
+        ditherEnabled = !ditherEnabled;
+        ditherToggleBtn.classList.toggle('is-active', ditherEnabled);
+        ditherToggleBtn.setAttribute('aria-pressed', String(ditherEnabled));
+        ditherToggleBtn.textContent = `Bayer Dither: ${ditherEnabled ? 'ON' : 'OFF'}`;
+        heroStage.classList.toggle('show-color', !ditherEnabled);
+        renderGrid();
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderGrid();
+      });
+
+      sortSelect.addEventListener('change', (e) => {
+        sortBy = e.target.value;
+        renderGrid();
+      });
+
+      renderHero();
+      renderTabs();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>
