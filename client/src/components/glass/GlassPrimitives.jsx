@@ -114,20 +114,29 @@ export function CategoryControl({ items = [], activeValue, onChange, className =
       {items.map((item) => {
         const isActive = item.value === activeValue;
         return (
-          <button
+          <motion.button
             key={item.value}
             type="button"
             role="tab"
             aria-selected={isActive}
+            whileTap={{ scale: 0.96 }}
             onClick={() => onChange(item.value)}
-            className={`relative min-h-[36px] px-4 py-1.5 rounded-lg text-xs font-medium transition-[color,background-color] duration-150 cursor-pointer ${
+            className={`relative min-h-[36px] px-4 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer ${
               isActive
-                ? 'bg-[#F3F6FA] text-[#080B12]'
-                : 'text-[#AAB4C4] hover:text-[#F3F6FA] hover:bg-white/5'
+                ? 'text-[#080B12]'
+                : 'text-[#AAB4C4] hover:text-[#F3F6FA]'
             }`}
           >
-            {item.label}
-          </button>
+            {isActive ? (
+              <motion.span
+                layoutId="category-pill-indicator"
+                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                className="absolute inset-0 rounded-lg bg-[#F3F6FA] shadow-sm"
+                aria-hidden="true"
+              />
+            ) : null}
+            <span className="relative z-10">{item.label}</span>
+          </motion.button>
         );
       })}
     </div>
