@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Dress Catalog — FUTURE ARCHIVE
+   Cool Architectural Palette, Grotesk Typography & Believable Liquid Glass
+   ========================================================================== */
+
+:root {
+  --fa-bg-primary: #080B12;
+  --fa-bg-deep: #05070C;
+  --fa-surface: #0D1220;
+  --fa-surface-blue: #111B2D;
+  --fa-text-primary: #F3F6FA;
+  --fa-text-secondary: #AAB4C4;
+  --fa-text-muted: #687386;
+  --fa-cobalt: #4F7CFF;
+  --fa-icy-blue: #A9B7FF;
+
+  --fa-glass-tint: rgba(130, 160, 220, 0.07);
+  --fa-glass-soft: rgba(17, 27, 45, 0.38);
+  --fa-glass-frosted: rgba(8, 11, 18, 0.74);
+  --fa-glass-highlight: rgba(235, 245, 255, 0.16);
+  --fa-glass-edge: rgba(220, 235, 255, 0.13);
+}
+
+body {
+  background-color: var(--fa-bg-deep);
+  color: var(--fa-text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Override legacy serif / display typography with modern grotesk */
+.ld-display,
+.ld-type-display-xl,
+.ld-type-display-lg,
+.ld-type-display-md {
+  font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+  font-style: normal !important;
+  letter-spacing: -0.025em;
+}
+
+.ld-type-display-xl {
+  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+  line-height: 1.03;
+  font-weight: 500;
+}
+
+.ld-type-display-lg {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.ld-type-display-md {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.ld-mono,
+.ld-type-meta,
+.ld-type-price {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.ld-type-meta {
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: none !important;
+}
+
+/* Root Architectural Canvas */
+.lg-ambient-canvas {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--fa-bg-deep);
+  color: var(--fa-text-primary);
+}
+
+/* Clear Liquid Glass (Slim Floating Navbar & Minimal Overlays) */
+.fa-glass-clear {
+  background: var(--fa-glass-tint);
+  backdrop-filter: blur(14px) saturate(118%);
+  -webkit-backdrop-filter: blur(14px) saturate(118%);
+  border: 1px solid var(--fa-glass-edge);
+  box-shadow:
+    inset 0 1px 0 var(--fa-glass-highlight),
+    0 8px 28px rgba(0, 0, 0, 0.28);
+}
+
+/* Soft Glass (Secondary Controls, Compact Utility Panels, Focused Metadata) */
+.fa-glass-soft {
+  background: var(--fa-glass-soft);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
+  border: 1px solid var(--fa-glass-edge);
+  box-shadow:
+    inset 0 1px 0 var(--fa-glass-highlight),
+    0 12px 32px rgba(0, 0, 0, 0.36);
+}
+
+/* Frosted Glass (Search Overlay, Modals, Filter Drawer) */
+.fa-glass-frosted {
+  background: var(--fa-glass-frosted);
+  backdrop-filter: blur(28px) saturate(125%);
+  -webkit-backdrop-filter: blur(28px) saturate(125%);
+  border: 1px solid rgba(220, 235, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 var(--fa-glass-highlight),
+    0 24px 64px rgba(0, 0, 0, 0.58);
+}
+
+/* Solid Architectural Surface (Content-heavy Cards & Tables) */
+.fa-surface-solid {
+  background: var(--fa-surface);
+  border: 1px solid rgba(220, 235, 255, 0.08);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+}
