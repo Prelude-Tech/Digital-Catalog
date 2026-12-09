@@ -55,26 +55,33 @@ export function GlassButton({
   ...rest
 }) {
   return (
-    <button
-      type={type}
-      glass=""
-      onClick={onClick}
-      disabled={disabled}
-      className={`inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-full border border-white/20 text-xs font-medium tracking-wide text-[#F3F6FA] cursor-pointer transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed ${className}`}
-      style={{
-        '--glass-tint':
-          variant === 'primary'
-            ? 'rgba(255, 255, 255, 0.10)'
-            : 'rgba(255, 255, 255, 0.04)',
-        '--glass-ior': 1.5,
-        '--glass-frost': variant === 'primary' ? 0.08 : 0.1,
-        '--glass-pull': 14,
-        ...style,
-      }}
-      {...rest}
+    <liquid-glass
+      backdrop="/assets/images/dc-hero-editorial.jpg"
+      dim=".58"
+      class="rounded-full overflow-hidden inline-block"
+      style={{ display: 'inline-block', height: '42px', minHeight: '42px', maxHeight: '42px' }}
     >
-      {children}
-    </button>
+      <button
+        type={type}
+        glass=""
+        onClick={onClick}
+        disabled={disabled}
+        className={`inline-flex items-center justify-center gap-2 h-[42px] px-5 rounded-full text-xs font-medium tracking-wide text-[#F3F6FA] cursor-pointer transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed ${className}`}
+        style={{
+          '--glass-tint':
+            variant === 'primary'
+              ? 'rgba(255, 255, 255, 0.10)'
+              : 'rgba(255, 255, 255, 0.04)',
+          '--glass-ior': 1.5,
+          '--glass-frost': variant === 'primary' ? 0.08 : 0.1,
+          '--glass-pull': 14,
+          ...style,
+        }}
+        {...rest}
+      >
+        {children}
+      </button>
+    </liquid-glass>
   );
 }
 

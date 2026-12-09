@@ -87,16 +87,12 @@ export default function Footer() {
             <h4 className="ld-type-meta text-[#A9B7FF]">Administration</h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <GlassSurface
-                  as={Link}
-                  to="/admin/login"
-                  material="clear"
-                  interactive
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs text-[#F3F6FA]"
-                >
-                  <span>Staff &amp; Admin Login</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#A9B7FF]" />
-                </GlassSurface>
+                <Link to="/admin/login">
+                  <GlassButton variant="secondary">
+                    <span>Staff &amp; Admin Login</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#A9B7FF]" />
+                  </GlassButton>
+                </Link>
               </li>
             </ul>
           </div>
