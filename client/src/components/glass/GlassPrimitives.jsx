@@ -177,7 +177,21 @@ export function GlassModal({ open, onClose, eyebrow, title, maxWidth = 'max-w-3x
             role="dialog"
             aria-modal="true"
           >
-            <div className="fa-glass-frosted rounded-2xl p-6 sm:p-8 text-[#F3F6FA]">
+            <liquid-glass
+              backdrop="/assets/images/dc-hero-editorial.jpg"
+              dim=".72"
+              class="rounded-2xl overflow-hidden border border-white/15"
+              style={{ display: 'block' }}
+            >
+              <div
+                glass=""
+                className="rounded-2xl p-6 sm:p-8 text-[#F3F6FA]"
+                style={{
+                  '--glass-tint': 'rgba(8, 11, 18, 0.35)',
+                  '--glass-frost': 0.22,
+                  '--glass-ior': 1.5,
+                }}
+              >
               <div className="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-white/10">
                 <div>
                   {eyebrow ? (
@@ -197,7 +211,8 @@ export function GlassModal({ open, onClose, eyebrow, title, maxWidth = 'max-w-3x
                 </button>
               </div>
               {children}
-            </div>
+              </div>
+            </liquid-glass>
           </motion.div>
         </motion.div>
       ) : null}
