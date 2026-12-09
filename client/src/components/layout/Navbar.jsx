@@ -114,16 +114,9 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            glass=""
             onClick={() => setSearchOpen(true)}
             aria-label="Open catalog search"
-            className="min-h-[36px] px-3.5 rounded-full border border-white/15 inline-flex items-center gap-2 text-xs text-[#F3F6FA] cursor-pointer"
-            style={{
-              '--glass-tint': 'rgba(255, 255, 255, 0.05)',
-              '--glass-ior': 1.5,
-              '--glass-frost': 0.12,
-              '--glass-pull': 10,
-            }}
+            className="fa-glass-clear min-h-[36px] px-3.5 rounded-full inline-flex items-center gap-2 text-xs text-[#F3F6FA] cursor-pointer hover:bg-white/12 transition-colors"
           >
             <Search className="w-3.5 h-3.5 text-[#A9B7FF]" />
             <span className="hidden sm:inline">Search</span>
@@ -156,14 +149,7 @@ export default function Navbar() {
           ) : (
             <Link
               to="/admin/login"
-              glass=""
-              className="hidden sm:inline-flex min-h-[36px] px-3.5 items-center gap-1.5 rounded-full border border-white/15 text-xs font-medium text-[#F3F6FA]"
-              style={{
-                '--glass-tint': 'rgba(255, 255, 255, 0.05)',
-                '--glass-ior': 1.5,
-                '--glass-frost': 0.12,
-                '--glass-pull': 10,
-              }}
+              className="fa-glass-clear hidden sm:inline-flex min-h-[36px] px-3.5 items-center gap-1.5 rounded-full text-xs font-medium text-[#F3F6FA] hover:bg-white/12 transition-colors"
             >
               <User className="w-3.5 h-3.5 text-[#A9B7FF]" />
               <span>Admin</span>
