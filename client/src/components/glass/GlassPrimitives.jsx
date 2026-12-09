@@ -51,19 +51,26 @@ export function GlassButton({
   type = 'button',
   onClick,
   disabled,
+  style,
   ...rest
 }) {
-  const variantClasses =
-    variant === 'primary'
-      ? 'bg-[#F3F6FA] text-[#080B12] hover:bg-white shadow-sm'
-      : 'fa-glass-clear text-[#F3F6FA] hover:bg-[rgba(130,160,220,0.14)]';
-
   return (
     <button
       type={type}
+      glass=""
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-lg text-xs font-medium tracking-wide cursor-pointer transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed ${variantClasses} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 min-h-[42px] px-5 py-2.5 rounded-full border border-white/20 text-xs font-medium tracking-wide text-[#F3F6FA] cursor-pointer transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed ${className}`}
+      style={{
+        '--glass-tint':
+          variant === 'primary'
+            ? 'rgba(255, 255, 255, 0.10)'
+            : 'rgba(255, 255, 255, 0.04)',
+        '--glass-ior': 1.5,
+        '--glass-frost': variant === 'primary' ? 0.08 : 0.1,
+        '--glass-pull': 14,
+        ...style,
+      }}
       {...rest}
     >
       {children}
