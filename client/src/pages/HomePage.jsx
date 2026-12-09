@@ -479,7 +479,16 @@ export default function HomePage() {
                       </h3>
                       <p className="text-sm text-[#AAB4C4] max-w-md">{col.subtitle}</p>
                     </div>
-                    <span className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg fa-glass-clear text-[#F3F6FA] group-hover:bg-[#F3F6FA] group-hover:text-[#080B12] transition-colors shrink-0">
+                    <span
+                      glass=""
+                      className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full border border-white/20 text-[#F3F6FA] transition-transform duration-150 group-hover:scale-105 shrink-0"
+                      style={{
+                        '--glass-tint': 'rgba(255, 255, 255, 0.08)',
+                        '--glass-ior': 1.5,
+                        '--glass-frost': 0.1,
+                        '--glass-pull': 12,
+                      }}
+                    >
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>
