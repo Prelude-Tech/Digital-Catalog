@@ -65,20 +65,7 @@ export default function Navbar() {
         Skip to main content
       </a>
 
-      <liquid-glass
-        backdrop="/assets/images/dc-hero-editorial.jpg"
-        dim=".76"
-        style={{ display: 'block', position: 'sticky', top: 0, zIndex: 40 }}
-      >
-        <div
-          glass=""
-          style={{
-            '--glass-tint': 'rgba(8, 11, 18, 0.35)',
-            '--glass-frost': 0.35,
-            '--glass-ior': 1.5,
-          }}
-        >
-          <GlassNavigation>
+      <GlassNavigation>
         {/* Brand Wordmark */}
         <Link to="/" className="inline-flex items-center gap-2.5 shrink-0 min-h-[40px]" aria-label="Dress Catalog Home">
           <span className="w-7 h-7 rounded-lg bg-[#111B2D] border border-[#4F7CFF]/40 text-[#A9B7FF] inline-flex items-center justify-center ld-mono text-xs font-medium">
@@ -173,8 +160,6 @@ export default function Navbar() {
           </GlassSurface>
         </div>
       </GlassNavigation>
-        </div>
-      </liquid-glass>
 
       {/* Mobile Frosted Navigation Drawer */}
       <GlassDrawer open={menuOpen} onClose={() => setMenuOpen(false)} eyebrow="Navigation" title="Dress Catalog">
