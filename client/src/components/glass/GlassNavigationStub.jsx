@@ -7,7 +7,7 @@ export function GlassNavigation({ children, className = '' }) {
         backdrop="/assets/images/dc-hero-editorial.jpg"
         dim=".78"
         class="max-w-7xl mx-auto rounded-full overflow-hidden pointer-events-auto"
-        style={{ display: 'block' }}
+        style={{ display: 'block', height: '56px', minHeight: '56px', maxHeight: '56px' }}
       >
         <div
           glass=""
