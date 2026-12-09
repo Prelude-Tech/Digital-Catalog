@@ -46,6 +46,7 @@ export function GlassSurface({
  */
 export function GlassButton({
   variant = 'primary',
+  backdrop,
   className = '',
   children,
   type = 'button',
@@ -56,8 +57,9 @@ export function GlassButton({
 }) {
   return (
     <liquid-glass
-      backdrop="/assets/images/dc-hero-editorial.jpg"
-      dim=".58"
+      backdrop={backdrop || 'aurora'}
+      colors={backdrop ? undefined : '#05070C #0B1220 #111B2D #1E293B'}
+      dim={backdrop ? '.58' : '.50'}
       class="rounded-full overflow-hidden inline-block"
       style={{ display: 'inline-block', height: '42px', minHeight: '42px', maxHeight: '42px' }}
     >
