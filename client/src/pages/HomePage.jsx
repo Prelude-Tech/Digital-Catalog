@@ -267,13 +267,17 @@ export default function HomePage() {
            ================================================================= */}
         <section
           id="hero"
-          className="relative overflow-hidden border-b border-white/10"
+          className="relative overflow-hidden"
         >
           <liquid-glass
             backdrop={activePlate.src}
             dim=".62"
-            style={{ display: 'block' }}
+            style={{ display: 'block', position: 'relative' }}
           >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#080B12] z-[1]"
+            />
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 {/* Left Column: Clean Grotesk Typography on Dark Negative Space */}
