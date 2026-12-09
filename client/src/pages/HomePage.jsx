@@ -720,44 +720,16 @@ export default function HomePage() {
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <Link
-                to="/women"
-                glass=""
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium text-[#F3F6FA]"
-                style={{
-                  '--glass-tint': 'rgba(255, 255, 255, 0.08)',
-                  '--glass-ior': 1.5,
-                  '--glass-frost': 0.08,
-                  '--glass-pull': 14,
-                }}
-              >
-                Browse Women <ArrowRight className="w-4 h-4" />
+              <Link to="/women">
+                <GlassButton variant="primary">
+                  Browse Women <ArrowRight className="w-4 h-4" />
+                </GlassButton>
               </Link>
-              <Link
-                to="/men"
-                glass=""
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium text-[#F3F6FA]"
-                style={{
-                  '--glass-tint': 'rgba(255, 255, 255, 0.04)',
-                  '--glass-ior': 1.5,
-                  '--glass-frost': 0.1,
-                  '--glass-pull': 12,
-                }}
-              >
-                Browse Men
+              <Link to="/men">
+                <GlassButton variant="secondary">Browse Men</GlassButton>
               </Link>
-              <Link
-                to="/kids"
-                glass=""
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium text-[#F3F6FA]"
-                style={{
-                  '--glass-tint': 'rgba(255, 255, 255, 0.04)',
-                  '--glass-ior': 1.5,
-                  '--glass-frost': 0.1,
-                  '--glass-pull': 12,
-                }}
-              >
-                Browse Kids
+              <Link to="/kids">
+                <GlassButton variant="secondary">Browse Kids</GlassButton>
               </Link>
             </div>
           </GlassSurface>
