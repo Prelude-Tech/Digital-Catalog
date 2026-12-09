@@ -260,7 +260,6 @@ export default function HomePage() {
         path="/"
         image="/assets/images/dc-hero-editorial.jpg"
       />
-      <Navbar />
 
       <main id="main-content" className="flex-1">
         {/* =================================================================

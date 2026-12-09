@@ -192,7 +192,6 @@ export default function CategoryPage({ defaultCategory }) {
           ],
         }}
       />
-      <Navbar />
 
       <main id="main-content" className="flex-1 w-full">
         <liquid-glass

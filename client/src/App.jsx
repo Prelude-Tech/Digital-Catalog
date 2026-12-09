@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage';
 import { AnalogSilkDefs } from './components/fx/AnalogSilk';
 import LoadingSpinner from './components/ui/LoadingSpinner';
 import EnvironmentBackdrop from './components/glass/EnvironmentBackdrop';
+import Navbar from './components/layout/Navbar';
 
 // Code-split secondary public & admin routes for fast initial HomePage paint
 const CategoryPage = lazy(() => import('./pages/CategoryPage'));
@@ -48,7 +49,9 @@ function AppRoutes() {
   const { isAuthenticated, user } = useAuth();
 
   return (
-    <Suspense fallback={<PageFallback />}>
+    <>
+      {!location.pathname.startsWith('/admin') && <Navbar />}
+      <Suspense fallback={<PageFallback />}>
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<HomePage />} />
@@ -101,6 +104,7 @@ function AppRoutes() {
         </Routes>
       </AnimatePresence>
     </Suspense>
+    </>
   );
 }
 
