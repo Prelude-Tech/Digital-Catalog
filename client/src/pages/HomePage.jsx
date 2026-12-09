@@ -478,11 +478,25 @@ export default function HomePage() {
                       </h3>
                       <p className="text-sm text-[#AAB4C4] max-w-md">{col.subtitle}</p>
                     </div>
-                    <span
-                      className="fa-glass-clear min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full text-[#F3F6FA] transition-transform duration-150 group-hover:scale-105 group-hover:bg-white/15 shrink-0"
+                    <liquid-glass
+                      backdrop={col.image}
+                      dim=".55"
+                      class="rounded-full overflow-hidden shrink-0 transition-transform duration-150 group-hover:scale-105"
+                      style={{ display: 'inline-block', width: '40px', height: '40px', minHeight: '40px', maxHeight: '40px' }}
                     >
-                      <ArrowUpRight className="w-4 h-4" />
-                    </span>
+                      <span
+                        glass=""
+                        className="w-10 h-10 inline-flex items-center justify-center rounded-full text-[#F3F6FA]"
+                        style={{
+                          '--glass-tint': 'rgba(255, 255, 255, 0.08)',
+                          '--glass-ior': 1.5,
+                          '--glass-frost': 0.08,
+                          '--glass-pull': 12,
+                        }}
+                      >
+                        <ArrowUpRight className="w-4 h-4" />
+                      </span>
+                    </liquid-glass>
                   </div>
                 </GlassSurface>
               </Link>
