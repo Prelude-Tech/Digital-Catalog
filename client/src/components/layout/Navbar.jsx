@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Menu, Search, User, LogOut, ArrowUpRight } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import { useProducts } from '../../hooks/useProducts';
@@ -84,14 +85,26 @@ export default function Navbar() {
                 to={link.to}
                 end={link.to === '/'}
                 className={({ isActive }) =>
-                  `relative px-3.5 py-2 rounded-lg text-xs font-medium tracking-wide transition-colors ${
+                  `relative inline-flex items-center px-3.5 py-2 rounded-full text-xs font-medium tracking-wide transition-colors ${
                     isActive
-                      ? 'text-[#F3F6FA] after:content-[""] after:absolute after:bottom-0.5 after:left-3.5 after:right-3.5 after:h-[1.5px] after:bg-[#A9B7FF]'
-                      : 'text-[#AAB4C4] hover:text-[#F3F6FA] hover:bg-white/5'
+                      ? 'text-[#F3F6FA]'
+                      : 'text-[#AAB4C4] hover:text-[#F3F6FA]'
                   }`
                 }
               >
-                {link.label}
+                {({ isActive }) => (
+                  <>
+                    {isActive ? (
+                      <motion.span
+                        layoutId="navbar-pill-indicator"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-white/12 border border-white/15"
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    <span className="relative z-10">{link.label}</span>
+                  </>
+                )}
               </NavLink>
             </li>
           ))}
