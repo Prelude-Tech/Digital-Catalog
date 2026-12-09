@@ -16,6 +16,7 @@ export function GlassNavigation({ children, className = '' }) {
             '--glass-tint': 'rgba(255, 255, 255, 0.06)',
             '--glass-frost': 0.35,
             '--glass-ior': 1.5,
+            '--glass-shadow': 0,
           }}
         >
           {children}
